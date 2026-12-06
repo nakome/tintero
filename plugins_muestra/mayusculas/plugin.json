@@ -1,0 +1,13 @@
+{
+  "nombre": "Mayúsculas y minúsculas",
+  "descripcion": "Cambia mayúsculas/minúsculas en cada selección.",
+  "version": "1.0",
+  "autor": "Tintero (ejemplo)",
+  "script": "plugin.rhai",
+  "comandos": [
+    { "titulo": "Convertir a MAYÚSCULAS", "funcion": "mayus", "modo": "por_seleccion" },
+    { "titulo": "Convertir a minúsculas", "funcion": "minus", "modo": "por_seleccion" },
+    { "titulo": "Convertir a Tipo Título", "funcion": "titulo", "modo": "por_seleccion" },
+    { "titulo": "Invertir mayúsculas/minúsculas", "funcion": "invertir", "modo": "por_seleccion" }
+  ]
+}

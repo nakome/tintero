@@ -1,0 +1,12 @@
+{
+  "nombre": "Insertar fecha",
+  "descripcion": "Inserta la fecha o la hora actual en cada cursor.",
+  "version": "1.0",
+  "autor": "Tintero (ejemplo)",
+  "script": "plugin.rhai",
+  "comandos": [
+    { "titulo": "Insertar fecha (AAAA-MM-DD)", "funcion": "iso" },
+    { "titulo": "Insertar fecha (DD/MM/AAAA)", "funcion": "es" },
+    { "titulo": "Insertar fecha y hora", "funcion": "completa" }
+  ]
+}

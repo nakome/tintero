@@ -1,0 +1,81 @@
+Plugins de Tintero
+==================
+
+Cada plugin vive en su propia carpeta dentro de datos/plugins/ con dos archivos:
+
+  plugin.json   descripción y lista de comandos
+  plugin.rhai   el código, en el lenguaje Rhai (parecido a JavaScript/Rust)
+
+Ejemplo de plugin.json:
+
+  {
+    "nombre": "Mi plugin",
+    "descripcion": "Qué hace",
+    "version": "1.0",
+    "autor": "Yo",
+    "script": "plugin.rhai",
+    "comandos": [
+      { "titulo": "Saludar", "funcion": "saludar" },
+      { "titulo": "Poner en mayúsculas", "funcion": "mayus", "modo": "por_seleccion" }
+    ]
+  }
+
+Los comandos salen en la paleta (Ctrl+Mayús+P) como «Plugin: <título>».
+"modo": "una_vez" (por defecto) llama a la función una vez; "por_seleccion" la llama
+una vez por cada selección (multicursor), y seleccion() devuelve la de ese momento.
+
+Funciones disponibles en el script:
+
+  seleccion()                  texto de la selección (la principal, o la actual en modo por_seleccion)
+  selecciones()                lista con el texto de todas las selecciones
+  texto()                      todo el texto del archivo
+  lenguaje()                   sintaxis actual, p. ej. "PHP"
+  nombre_archivo()             nombre del archivo ("" si no tiene)
+  reemplazar_seleccion(t)      cambia la selección por t
+  reemplazar_selecciones(l)    cambia cada selección por el elemento de la lista l
+  reemplazar_texto(t)          cambia todo el archivo por t
+  insertar(t)                  escribe t en cada cursor
+  mensaje(t)                   muestra t en la barra de estado
+  fecha() / hora()             "AAAA-MM-DD" y "HH:MM" (hora local)
+  registrar_comando(titulo, funcion)   añade un comando al cargar el plugin
+  registrar_comando(titulo, funcion, atajo)   igual, con atajo sugerido
+  linea() / columna()          posición del cursor principal (empiezan en 1)
+  posicion()                   carácter desde el inicio (empieza en 0)
+  ir_a(linea, columna)         coloca el cursor
+  seleccionar(l1, c1, l2, c2)  deja una selección
+  anadir_cursor(linea, columna) añade un cursor más
+  pedir_texto(titulo, etiqueta, valor)  pide un texto al usuario
+  elegir(titulo, opciones)     pide que elija una opción de una lista
+  estado_leer(clave)           valor guardado ("" si no hay)
+  estado_escribir(clave, valor) / estado_borrar(clave) / estado_claves()
+  print(x)                     escribe en el registro de plugins (Herramientas → Registro de plugins)
+
+En plugin.json, cada comando puede llevar "atajo" (el usuario lo puede
+cambiar en ajustes.json, "atajos_plugins"). El objeto "eventos" declara
+ganchos: al_abrir, antes_de_guardar, al_guardar, al_cambiar_pestaña,
+al_cambiar_lenguaje. Si no están en el manifiesto pero el script define
+una función con ese nombre, también se llama.
+
+El estado de cada plugin se guarda en datos/plugins_estado/<id>.json
+(máx. 64 KiB, 256 claves, 4096 bytes por valor).
+
+Todo lo que hace un plugin se puede deshacer con Ctrl+Z en un solo paso.
+
+Seguridad (sandbox):
+  - Los plugins NO pueden leer ni escribir archivos, abrir conexiones ni ejecutar programas.
+  - "import" y "eval" están desactivados.
+  - Si un plugin tarda más de 2 segundos, supera 20 millones de operaciones, crea textos o
+    listas enormes o se llama a sí mismo sin fin, se detiene y se avisa en la barra de estado.
+    El editor no se queda colgado.
+
+Tras crear o cambiar un plugin, basta con guardar: Tintero lo recarga solo (o usa «Plugins: Recargar»).
+
+Instalar, activar/desactivar y eliminar plugins: Preferencias → «Gestor de temas y plugins…»
+(o en la paleta: «Gestor de temas y plugins»). Se puede instalar desde una carpeta que tenga
+plugin.json, o desde un .zip con una o varias carpetas de plugin (y temas .json). Antes de copiar
+nada se comprueba el zip (no se aceptan rutas absolutas, «..» ni enlaces) y se prueba a cargar
+el plugin en la sandbox; si falla, no se instala. El estado activo/desactivado se guarda en
+ajustes.json ("plugins_desactivados").
+
+Para compartir tu plugin: comprime su carpeta en un .zip (la carpeta dentro del zip).
+Guía del lenguaje Rhai: https://rhai.rs/book/

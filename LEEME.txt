@@ -1,0 +1,235 @@
+TINTERO 1.1 - Editor de código portable para Windows
+====================================================
+
+QUÉ ES
+  Un editor de código ligero, al estilo de los editores clásicos de
+  programador: pestañas, varios paneles, multicursor, minimapa, paleta de
+  comandos, snippets, terminal integrado, temas y plugins, más (desde la
+  1.1) vista previa de HTML y Markdown, autocompletado y plegado de código.
+  Es un único Tintero.exe: no se instala y no toca el registro de Windows.
+
+CÓMO EMPEZAR
+  1. Copia la carpeta Tintero donde quieras (también sirve un pendrive).
+  2. Doble clic en Tintero.exe. La primera vez Windows SmartScreen puede
+     avisar porque el programa no está firmado: "Más información" >
+     "Ejecutar de todas formas".
+  3. Archivo > Abrir carpeta… para ver tu proyecto en la barra lateral,
+     o arrastra archivos a la ventana.
+  También puedes abrir archivos o carpetas desde la línea de órdenes:
+     Tintero.exe C:\proyecto  C:\proyecto\index.php
+
+DATOS (todo en JSON, junto al programa)
+  datos\ajustes.json       ajustes (tema, letra, tabulación, terminal,
+                           autocompletado, plegado, atajos de plugins…)
+  datos\sesion.json        pestañas abiertas, disposición, carpetas, si
+                           está visible la vista previa, y lo que no se
+                           haya guardado (se recupera al volver a abrir)
+  datos\snippets.json      tus snippets
+  datos\temas\*.json       temas (Sandbox y Medianoche vienen de ejemplo)
+  datos\plugins\*\         plugins (4 de ejemplo)
+  datos\plugins_estado\    estado pequeño que guardan algunos plugins
+  Si la carpeta del programa no admite escritura, Tintero avisa al empezar.
+  Los ajustes se aplican al guardar ajustes.json (Preferencias > Ajustes).
+
+PANTALLA
+  - Arriba: menús Archivo, Editar, Selección, Buscar, Ver, Herramientas,
+    Preferencias y Ayuda.
+  - Izquierda: CARPETAS, con el árbol del proyecto. Un punto rojo marca los
+    archivos modificados o nuevos según git; azul, otros cambios (añadido,
+    renombrado…). Las carpetas heredan el punto de su contenido.
+    Clic derecho: archivo nuevo, carpeta nueva, renombrar, copiar ruta,
+    abrir en el Explorador, quitar la carpeta del proyecto.
+  - Cada grupo de pestañas tiene flechas < > a la izquierda, y + (pestaña
+    nueva) y ▼ (lista de pestañas) a la derecha. El punto en una pestaña
+    indica cambios sin guardar; la × la cierra. Las pestañas se pueden
+    arrastrar a otro grupo. Clic derecho en una pestaña: cerrar otras,
+    mover a otro grupo, abrir también en otro grupo…
+  - Barra de estado:
+      icono de la izquierda: muestra/oculta la barra lateral (Ctrl+K, Ctrl+B);
+        clic derecho: cambia entre «Carpetas» y «Archivos abiertos».
+      Total líneas | Palabras | Caracteres | Línea, Col
+      a la derecha: rama de git y número de archivos cambiados,
+        «Tab Size: N» (menú de indentación) y el lenguaje (menú de lenguajes).
+
+DISPOSICIÓN (Ver > Disposición)
+  Única Alt+Mayús+1 · 2 columnas Alt+Mayús+2 · 3 columnas Alt+Mayús+3 ·
+  4 columnas Alt+Mayús+4 · 2 filas Alt+Mayús+8 · 3 filas Alt+Mayús+9 ·
+  Rejilla 4 Alt+Mayús+5. Ctrl+1..4 va a un grupo; Ctrl+Mayús+1..4 mueve la
+  pestaña. Un mismo archivo puede estar abierto en varios grupos a la vez.
+
+ATAJOS PRINCIPALES
+  Ctrl+N nuevo · Ctrl+O abrir · Ctrl+S guardar · Ctrl+Mayús+S guardar como
+  Ctrl+W cerrar pestaña · Ctrl+Mayús+T reabrir la última cerrada
+  Ctrl+Z / Ctrl+Y deshacer / rehacer · Ctrl+X/C/V (sin selección: la línea)
+  Ctrl+Mayús+P paleta de comandos · Ctrl+P ir a archivo · Ctrl+G ir a línea
+  Ctrl+F buscar · Ctrl+H reemplazar · F3 / Mayús+F3 siguiente / anterior
+  Ctrl+D añadir la siguiente aparición · Alt+F3 todas las apariciones
+  Ctrl+clic añadir cursor · Alt+arrastrar (o botón central) selección en columna
+  Ctrl+Alt+↑/↓ cursor arriba/abajo · Ctrl+Mayús+L dividir selección en líneas
+  Ctrl+L ampliar a línea · Ctrl+Mayús+D duplicar · Ctrl+Mayús+K borrar línea
+  Ctrl+Mayús+↑/↓ mover línea · Ctrl+/ comentar · Ctrl+] / Ctrl+[ indentar
+  Ctrl+K, Ctrl+U mayúsculas · Ctrl+K, Ctrl+L minúsculas
+  Alt+Mayús+F formatear · Alt+Z ajuste de línea · Ctrl+` terminal
+  Ctrl++ / Ctrl+- tamaño de letra · F11 pantalla completa · Esc un solo cursor
+  Ctrl+Espacio autocompletar · Ctrl+Mayús+V vista previa HTML/Markdown
+  Plegar / desplegar: Ctrl+Mayús+[ / ] (en teclado español también
+  Ctrl+Mayús+, / .). Plegar todo: Ctrl+K, Ctrl+0. Desplegar todo:
+  Ctrl+K, Ctrl+J. También Ctrl+K, Ctrl+[ / ].
+  La lista completa está en Ayuda > Atajos de teclado.
+
+PALETA DE COMANDOS Y SNIPPETS
+  Ctrl+Mayús+P abre la paleta: escribe parte del nombre de cualquier
+  comando. Escribe «Snippet:» para ver todos los snippets con su disparador
+  a la derecha (por ejemplo «lorem,tab»).
+  En el editor, escribe el disparador y pulsa Tab para expandirlo:
+    lorem, html5, link, script, div, table (HTML) · php, echo, fun, class,
+    foreach (PHP) · fn, main, struct, impl, test (Rust) · regla, media, flex
+    (CSS) · fun, for, log (JavaScript) · def (Python) · fechaiso.
+  Tab / Mayús+Tab saltan entre los campos del snippet.
+  Tus snippets: Preferencias > Snippets del usuario (datos\snippets.json):
+    { "snippets": [ { "nombre": "Mi firma", "disparador": "firma",
+      "contenido": "// ${1:Tu nombre}\n$0", "lenguajes": [] } ] }
+  $1, $2… son los campos; ${1:texto} con texto por defecto; $0 es dónde
+  termina el cursor; $SELECTION es el texto seleccionado; \$ escribe un $.
+  "lenguajes": [] = en todos; o p. ej. ["php", "html"].
+
+INDENTACIÓN (clic en «Tab Size» de la barra de estado)
+  Indentar con espacios (activar/desactivar), ancho de tab 1 a 8,
+  Detectar desde el archivo, Convertir indentación a espacios / a
+  tabulaciones.
+
+LENGUAJES (clic en el nombre del lenguaje de la barra de estado)
+  Lista completa con submenús. La primera opción, «Abrir todos con la
+  extensión actual como…», recuerda la elección para esa extensión
+  (se guarda en ajustes.json, "asociaciones").
+  Resaltado para PHP, HTML, CSS/SCSS/LESS, JavaScript/TypeScript, Rust,
+  JSON, Markdown, Python, SQL, XML, YAML, TOML, C/C++, C#, Java, Go,
+  Bash/PowerShell, INI y muchos más.
+
+FORMATEAR CÓDIGO (Alt+Mayús+F)
+  CSS / SCSS / LESS  (malva)      HTML y XML (markup_fmt, con CSS dentro)
+  PHP, también PHP mezclado con HTML  (Mago)
+  JSON (formato estándar)          Rust (usa rustfmt si está instalado)
+  Si el código tiene errores de sintaxis, NO se toca y se avisa.
+  Opción "formatear_al_guardar" en ajustes.json.
+
+TERMINAL (Ctrl+`)
+  Un PowerShell real dentro del editor (ConPTY de Windows), abierto en la
+  carpeta del proyecto. Ctrl+C interrumpe; Ctrl+V pega; la rueda del ratón
+  sube por el historial. «Reiniciar» abre uno nuevo. Para usar cmd u otro:
+  "terminal": "cmd.exe" en ajustes.json.
+
+TEMAS
+  Ctrl+Mayús+P > «UI: Seleccionar tema». Al moverte con las flechas se ve
+  una vista previa; Intro lo aplica y Esc lo deja como estaba.
+    Auto (sigue el modo claro/oscuro de Windows) · Adaptativo ·
+    Oscuro por defecto · Claro · y los de datos\temas: Sandbox y Medianoche.
+  Crear un tema: «UI: Crear tema nuevo» hace una copia del tema actual en
+  datos\temas\ y la abre; cambia los colores, guarda y se ve al momento.
+  Formato (las claves que falten toman el valor del tema Adaptativo):
+    {
+      "nombre": "Mi tema",
+      "oscuro": true,
+      "descripcion": "…",
+      "ui": { "fondo_editor": "#303841", "texto": "#d8dee9",
+              "cursor": "#f9ae58", "seleccion": "#4f5b66", … },
+      "sintaxis": { "comentario": "#a6acb9", "cadena": "#99c794",
+                    "palabra_clave": "#c695c6", "funcion": "#5fb4b4", … },
+      "reglas_extra": [ { "scope": "markup.heading", "color": "#f9ae58",
+                          "estilo": "bold" } ]
+    }
+  Colores "#rrggbb" o "#rrggbbaa". La lista completa de claves está en
+  datos\temas\LEEME-temas.txt.
+
+PLUGINS
+  Herramientas > Plugins, o en la paleta «Plugin: …». De ejemplo:
+    Ordenar líneas (A-Z, Z-A, invertir, quitar repetidas)
+    Mayúsculas y minúsculas (MAYÚSCULAS, minúsculas, Tipo Título, invertir)
+    Insertar fecha (ISO, española, completa, hora)
+    Contar selección
+  Un plugin es una carpeta en datos\plugins\ con plugin.json y plugin.rhai
+  (lenguaje Rhai, parecido a JavaScript). «Plugins: Crear plugin nuevo…»
+  crea uno de partida. Toda la API está en datos\plugins\LEEME-plugins.txt.
+  Guía completa (API, límites, gestor, eventos, atajos, estado y ejemplos
+  probados): docs\GUIA-PLUGINS.pdf (o .md). Los ejemplos están en
+  ejemplos\*.zip para instalarlos desde el gestor. En la 1.1 se añaden
+  notas-de-archivo, sello-al-guardar e ir-a-simbolo.
+  Guía de temas: docs\GUIA-TEMAS.pdf.
+  Seguridad: los plugins funcionan en una caja de arena. NO pueden leer ni
+  escribir archivos, conectarse a internet ni ejecutar programas; solo ven
+  el documento activo. Pueden reaccionar a al_abrir, antes_de_guardar,
+  al_guardar, al_cambiar_pestaña y al_cambiar_lenguaje; guardar un estado
+  pequeño en datos\plugins_estado\; llevar atajos (modificables en
+  ajustes.json) y pedir un texto o una opción al usuario. Se cortan si
+  tardan más de 2 s o gastan demasiada memoria, así que un plugin mal
+  hecho no cuelga el editor.
+
+GESTOR DE TEMAS Y PLUGINS (Herramientas > Gestor de temas y plugins…)
+  También en la paleta: «Gestor de temas y plugins», «Gestor: Instalar…».
+  - Instalar desde carpeta…: una carpeta con plugin.json (un plugin) o con
+    temas .json / carpetas de plugins dentro.
+  - Instalar desde .zip / .json…: un tema .json suelto o un paquete .zip con
+    uno o varios plugins y temas. También puedes pegar la ruta en el campo.
+  - Antes de copiar nada se comprueba todo: que el JSON del tema o del
+    plugin sea válido, que los colores sean correctos y que el plugin cargue
+    en la caja de arena. En los .zip se rechazan rutas absolutas, «..» y
+    enlaces, y paquetes de más de 20 MB o 500 archivos.
+  - La casilla de cada tema/plugin lo activa o desactiva (un tema
+    desactivado no sale en el selector; un plugin desactivado no se carga).
+    El estado se guarda en ajustes.json ("temas_desactivados",
+    "plugins_desactivados").
+  - Eliminar pide confirmación y borra el archivo o la carpeta de datos\.
+    Los temas integrados (Adaptativo, Oscuro por defecto, Claro) no se
+    pueden borrar.
+  En la carpeta "ejemplos" tienes un tema (tema-aurora.json) y varios
+  plugins empaquetados (entre ellos numerar-lineas.zip y los de la 1.1)
+  para probar el gestor.
+
+ARCHIVOS
+  UTF-8 (con o sin BOM) y Windows-1252/Latin-1; finales de línea CRLF o LF
+  (se respetan al guardar). Si un archivo abierto cambia fuera de Tintero y
+  no tiene cambios pendientes, se recarga solo.
+  Al cerrar Tintero con cambios sin guardar no se pierde nada: se guardan
+  en sesion.json y vuelven a aparecer al abrirlo.
+
+NOVEDADES DE LA 1.1
+  - Plugins: eventos (al_abrir, antes_de_guardar, al_guardar,
+    al_cambiar_pestaña, al_cambiar_lenguaje), atajos configurables,
+    estado persistente pequeño y APIs para mover el cursor, crear
+    selecciones y pedir un texto o una opción. La caja de arena se
+    mantiene (sin archivos, red ni procesos).
+  - Vista previa en vivo de Markdown (renderizado en el propio editor:
+    títulos, listas, código, tablas, enlaces e imágenes locales) y de
+    HTML (vista simplificada, sin motor de navegador dentro del
+    ejecutable). El botón «Abrir en el navegador» escribe una copia
+    temporal y levanta un servidor local solo en 127.0.0.1 que recarga
+    al editar. Se abre y cierra desde Ver, la paleta o Ctrl+Mayús+V.
+  - Autocompletado con palabras de los documentos abiertos, listas de
+    palabras clave y funciones de PHP, CSS, HTML, JavaScript y Rust, y
+    los snippets. Tab o Intro aceptan, Esc cierra, las flechas recorren
+    la lista. En HTML cierra la etiqueta al escribir «>» o «</». Se
+    puede desactivar en Ver. Ctrl+Espacio lo abre a mano.
+  - Plegado de código por sangría, llaves y etiquetas, con flechas en
+    el margen, un marcador de región plegada, plegar/desplegar todo
+    (menú Editar y atajos) y consistencia con el minimapa y los números
+    de línea. Buscar e ir a línea despliegan lo necesario.
+
+LIMITACIONES CONOCIDAS (honestas)
+  - El autocompletado no es un servidor de lenguaje (LSP): no hay tipos,
+    ni ir a la definición, ni diagnósticos. No hay depurador.
+  - La vista previa HTML es una versión simplificada (sin CSS ni JavaScript
+    de verdad). Para ver la página como en un navegador, usa «Abrir en el
+    navegador».
+  - El formateo de Rust necesita rustfmt instalado (viene con Rust). Los
+    demás formateadores van dentro del programa.
+  - Los formateadores no admiten todos los dialectos: PHP muy antiguo o
+    plantillas (Blade, Twig) pueden no formatearse; en ese caso no se
+    toca el archivo y se avisa.
+  - Con el ajuste de línea activado, la selección en columna es aproximada.
+  - La búsqueda es dentro del archivo actual (no hay «buscar en carpetas»).
+  - Archivos muy grandes (decenas de MB) funcionan, pero el resaltado se
+    calcula poco a poco.
+  - El programa no está firmado (aviso de SmartScreen la primera vez).
+
+CÓDIGO FUENTE
+  En la carpeta src\ (Rust). Compilar: cargo build --release

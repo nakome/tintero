@@ -1,0 +1,12 @@
+{
+  "nombre": "Secuencias en los cursores",
+  "descripcion": "Escribe 1, 2, 3…, 01, 02, 03… o a, b, c… en cada cursor (multicursor).",
+  "version": "1.0",
+  "autor": "Tintero (ejemplo de la guía)",
+  "script": "plugin.rhai",
+  "comandos": [
+    { "titulo": "Secuencia: 1, 2, 3…", "funcion": "numeros" },
+    { "titulo": "Secuencia: 01, 02, 03…", "funcion": "con_ceros" },
+    { "titulo": "Secuencia: a, b, c…", "funcion": "letras" }
+  ]
+}

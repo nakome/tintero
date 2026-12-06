@@ -1,0 +1,10 @@
+{
+  "nombre": "Comentar bloque",
+  "descripcion": "Pone o quita un comentario de bloque en cada selección, con la sintaxis del lenguaje del archivo.",
+  "version": "1.0",
+  "autor": "Tintero (ejemplo de la guía)",
+  "script": "plugin.rhai",
+  "comandos": [
+    { "titulo": "Comentar/descomentar bloque", "funcion": "alternar", "modo": "por_seleccion" }
+  ]
+}

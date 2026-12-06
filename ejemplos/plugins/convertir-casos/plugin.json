@@ -1,0 +1,13 @@
+{
+  "nombre": "Convertir nombres",
+  "descripcion": "Convierte la selección entre snake_case, camelCase, PascalCase, kebab-case y CONSTANTE.",
+  "version": "1.0",
+  "autor": "Tintero (ejemplo de la guía)",
+  "comandos": [
+    { "titulo": "Nombres: a snake_case", "funcion": "a_snake", "modo": "por_seleccion" },
+    { "titulo": "Nombres: a camelCase", "funcion": "a_camel", "modo": "por_seleccion" },
+    { "titulo": "Nombres: a PascalCase", "funcion": "a_pascal", "modo": "por_seleccion" },
+    { "titulo": "Nombres: a kebab-case", "funcion": "a_kebab", "modo": "por_seleccion" },
+    { "titulo": "Nombres: a CONSTANTE", "funcion": "a_constante", "modo": "por_seleccion" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "nombre": "Ir a símbolo",
+  "descripcion": "Lista las funciones o métodos del archivo y salta a la que elijas. Atajo: Ctrl+Mayús+I.",
+  "version": "1.1",
+  "autor": "Tintero",
+  "comandos": [
+    { "titulo": "Ir a símbolo…", "funcion": "ir_a_simbolo", "atajo": "Ctrl+Mayús+I" }
+  ]
+}

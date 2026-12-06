@@ -1,0 +1,19 @@
+{
+  "nombre": "Numerar líneas",
+  "descripcion": "Antepone 1., 2., 3.… a las líneas seleccionadas (o a todo el archivo).",
+  "version": "1.0",
+  "autor": "Tintero (ejemplo)",
+  "script": "plugin.rhai",
+  "comandos": [
+    {
+      "titulo": "Numerar líneas",
+      "funcion": "numerar",
+      "modo": "una_vez"
+    },
+    {
+      "titulo": "Quitar numeración",
+      "funcion": "quitar",
+      "modo": "una_vez"
+    }
+  ]
+}

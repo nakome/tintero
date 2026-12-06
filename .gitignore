@@ -1,0 +1,9 @@
+# Compilación
+target/
+# Binarios y paquetes
+*.exe
+# Datos de usuario (ajustes, sesión, registros, estado de plugins)
+datos/
+*.log
+.env
+.env.*

@@ -1,0 +1,10 @@
+{
+  "nombre": "Contar selección",
+  "descripcion": "Muestra en la barra de estado cuántos caracteres, palabras y líneas hay seleccionados.",
+  "version": "1.0",
+  "autor": "Tintero (ejemplo)",
+  "script": "plugin.rhai",
+  "comandos": [
+    { "titulo": "Contar selección", "funcion": "contar" }
+  ]
+}

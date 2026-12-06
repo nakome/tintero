@@ -1,0 +1,10 @@
+{
+  "nombre": "Cabecera de archivo",
+  "descripcion": "Añade al principio del archivo un comentario con nombre, lenguaje y fecha; y actualiza la fecha de modificación.",
+  "version": "1.0",
+  "autor": "Tintero (ejemplo de la guía)",
+  "script": "plugin.rhai",
+  "comandos": [
+    { "titulo": "Cabecera: insertar al principio", "funcion": "insertar_cabecera" }
+  ]
+}

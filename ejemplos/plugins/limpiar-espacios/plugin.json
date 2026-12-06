@@ -1,0 +1,11 @@
+{
+  "nombre": "Limpiar espacios",
+  "descripcion": "Quita espacios al final de las líneas, deja como mucho una línea en blanco seguida y termina el archivo con un salto de línea.",
+  "version": "1.0",
+  "autor": "Tintero (ejemplo de la guía)",
+  "script": "plugin.rhai",
+  "comandos": [
+    { "titulo": "Limpiar espacios del archivo", "funcion": "limpiar" },
+    { "titulo": "Quitar solo espacios finales", "funcion": "solo_finales" }
+  ]
+}

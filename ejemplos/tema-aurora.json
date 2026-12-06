@@ -1,0 +1,37 @@
+{
+  "nombre": "Aurora",
+  "oscuro": false,
+  "descripcion": "Tema claro de ejemplo para instalar desde el gestor.",
+  "ui": {
+    "fondo_editor": "#fbf8f1",
+    "texto": "#3b3a36",
+    "cursor": "#d9622b",
+    "seleccion": "#e6dcc6",
+    "borde_seleccion": "#d2c4a6",
+    "linea_actual": "#f3eee2",
+    "numeros": "#b3aa98",
+    "numero_actual": "#3b3a36",
+    "fondo_numero_actual": "#efe8d8",
+    "fondo_barra_lateral": "#f1ece1",
+    "texto_barra_lateral": "#4a4740",
+    "fondo_pestanas": "#e9e3d5",
+    "pestana_activa": "#fbf8f1",
+    "texto_pestana": "#8a8373",
+    "texto_pestana_activa": "#2b2a27",
+    "fondo_barra_estado": "#e9e3d5",
+    "texto_barra_estado": "#5d594f",
+    "acento": "#d9622b",
+    "borde": "#d8d0bd"
+  },
+  "sintaxis": {
+    "comentario": "#a39c8b",
+    "cadena": "#5f8a3a",
+    "numero": "#c25d1b",
+    "palabra_clave": "#a3385e",
+    "funcion": "#2f6f9f",
+    "tipo": "#9a6a00",
+    "etiqueta": "#b8452f",
+    "atributo": "#9a6a00",
+    "propiedad": "#2f7f7a"
+  }
+}

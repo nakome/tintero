@@ -1,0 +1,13 @@
+{
+  "nombre": "Ordenar líneas",
+  "descripcion": "Ordena, invierte o quita líneas repetidas en la selección (o en todo el archivo si no hay selección).",
+  "version": "1.0",
+  "autor": "Tintero (ejemplo)",
+  "script": "plugin.rhai",
+  "comandos": [
+    { "titulo": "Ordenar líneas (A → Z)", "funcion": "ordenar_az" },
+    { "titulo": "Ordenar líneas (Z → A)", "funcion": "ordenar_za" },
+    { "titulo": "Invertir orden de líneas", "funcion": "invertir" },
+    { "titulo": "Quitar líneas duplicadas", "funcion": "quitar_duplicadas" }
+  ]
+}
